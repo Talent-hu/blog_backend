@@ -1,0 +1,490 @@
+basePath: /api
+definitions:
+  model.CreateCommentRequest:
+    properties:
+      content:
+        description: 评论内容
+        type: string
+      postId:
+        description: 文章ID
+        type: integer
+    required:
+    - content
+    - postId
+    type: object
+  model.CreatePostRequest:
+    properties:
+      content:
+        description: 文章内容
+        type: string
+      title:
+        description: 文章标题
+        type: string
+    required:
+    - content
+    - title
+    type: object
+  model.LoginRequest:
+    properties:
+      password:
+        description: 密码
+        type: string
+      username:
+        description: 用户名
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  model.LoginResponse:
+    properties:
+      token:
+        description: token值
+        type: string
+    type: object
+  model.PageResponse:
+    properties:
+      data: {}
+      total:
+        description: 总条数
+        type: integer
+    type: object
+  model.PostInfo:
+    properties:
+      author:
+        description: 作者名称
+        type: string
+      content:
+        description: 文章内容
+        type: string
+      createdAt:
+        description: 创建时间
+        type: string
+      id:
+        description: 文章ID
+        type: integer
+      title:
+        description: 文章标题
+        type: string
+      updatedAt:
+        description: 修改时间
+        type: string
+      userId:
+        description: 作者ID
+        type: integer
+    type: object
+  model.RegisterRequest:
+    properties:
+      age:
+        description: 年龄
+        type: integer
+      email:
+        description: 邮箱
+        type: string
+      gender:
+        description: 性别
+        type: integer
+      mobile:
+        description: 电话号码
+        type: string
+      password:
+        description: 密码
+        type: string
+      username:
+        description: 用户名
+        type: string
+    required:
+    - email
+    - password
+    - username
+    type: object
+  model.Result:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+  model.UpdatePostRequest:
+    properties:
+      content:
+        description: 文章内容
+        type: string
+      postId:
+        description: 文章ID
+        type: integer
+      title:
+        description: 文章标题
+        type: string
+    required:
+    - content
+    - postId
+    - title
+    type: object
+host: localhost:8090
+info:
+  contact:
+    email: support@example.com
+    name: API 支持
+    url: http://www.example.com/support
+  description: 这是一个使用 Gin 和 Swagger 的项目。
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Blog系统
+  version: 1.0.0
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: 使用用户名和密码进行登录
+      parameters:
+      - description: 登录请求体
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功登录请求体
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.LoginResponse'
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      tags:
+      - 用户管理
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: 使用邮箱和用户名进行新用户注册
+      parameters:
+      - description: 注册请求体
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回创建的用户信息
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      tags:
+      - 用户管理
+  /comment/add:
+    post:
+      consumes:
+      - application/json
+      description: 创建评论
+      parameters:
+      - description: 新增评论请求
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateCommentRequest'
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 创建评论
+      tags:
+      - 评论管理
+  /comment/pageQuery:
+    get:
+      consumes:
+      - application/json
+      description: 查询文章下的所有评论
+      parameters:
+      - description: 页码
+        in: query
+        name: pageNo
+        required: true
+        type: integer
+      - description: 每页条数
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      - description: 文章ID
+        in: query
+        name: postId
+        required: true
+        type: integer
+      - description: 排序字段
+        in: query
+        name: sortBy
+        type: string
+      - description: string enums
+        enum:
+        - asc
+        - desc
+        - ASC
+        - DESC
+        in: query
+        name: sortOrder
+        type: string
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 返回评论列表
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.PageResponse'
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 查询文章下的所有评论
+      tags:
+      - 评论管理
+  /post/{postId}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除文章
+      parameters:
+      - description: 文章ID
+        in: path
+        name: postId
+        required: true
+        type: integer
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 删除文章
+      tags:
+      - 文章管理
+  /post/add:
+    post:
+      consumes:
+      - application/json
+      description: 用户新增文章
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: 新增文章请求体
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreatePostRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回创建的用户信息
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      tags:
+      - 文章管理
+  /post/pageQuery:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询文章
+      parameters:
+      - description: 页码
+        in: query
+        name: pageNo
+        required: true
+        type: integer
+      - description: 每页条数
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      - description: 排序字段
+        in: query
+        name: sortBy
+        type: string
+      - description: string enums
+        enum:
+        - asc
+        - desc
+        - ASC
+        - DESC
+        in: query
+        name: sortOrder
+        type: string
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回创建的用户信息
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.PageResponse'
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 分页查询文章
+      tags:
+      - 文章管理
+  /post/queryById:
+    get:
+      consumes:
+      - application/json
+      description: 查询文章详情
+      parameters:
+      - description: 文章ID
+        in: query
+        name: postId
+        required: true
+        type: integer
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回文章信息
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.PostInfo'
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 查询文章详情
+      tags:
+      - 文章管理
+  /post/update:
+    post:
+      consumes:
+      - application/json
+      description: 修改文章
+      parameters:
+      - description: 修改文章请求
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdatePostRequest'
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/model.Result'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "400":
+          description: 参数校验失败
+          schema:
+            $ref: '#/definitions/model.Result'
+      summary: 修改文章
+      tags:
+      - 文章管理
+schemes:
+- http
+- https
+swagger: "2.0"

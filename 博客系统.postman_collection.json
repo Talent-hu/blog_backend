@@ -1,0 +1,361 @@
+{
+	"info": {
+		"_postman_id": "34fa7d3b-b3fd-47cd-9709-901eeeb6f0ab",
+		"name": "博客系统",
+		"description": "这是一个博客系统的接口",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50803631",
+		"_collection_link": "https://talent-hu-1502296.postman.co/workspace/talent's-Workspace~4981f745-5944-42f6-84ef-d62e7a401686/collection/50803631-34fa7d3b-b3fd-47cd-9709-901eeeb6f0ab?action=share&source=collection_link&creator=50803631"
+	},
+	"item": [
+		{
+			"name": "权限管理",
+			"item": [
+				{
+					"name": "登录",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "用户注册",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"age\": 23,\r\n    \"email\": \"admin@fox.com\",\r\n    \"gender\": 1,\r\n    \"mobile\": \"18180887887\",\r\n    \"password\": \"123456\",\r\n    \"username\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "文章管理",
+			"item": [
+				{
+					"name": "新增文章",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\":\"文章测试标题\",\r\n    \"content\":\"文章的具体内容呢\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/post/add",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"post",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "分页查询文章",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/post/pageQuery?pageNo=1&pageSize=10&sortBy=created_at&sortOrder=desc",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"post",
+								"pageQuery"
+							],
+							"query": [
+								{
+									"key": "pageNo",
+									"value": "1",
+									"description": "页码"
+								},
+								{
+									"key": "pageSize",
+									"value": "10",
+									"description": "每页条数"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at",
+									"description": "排序字段"
+								},
+								{
+									"key": "sortOrder",
+									"value": "desc",
+									"description": "排序方式"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "查询文章详情",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/post/queryById?postId=1",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"post",
+								"queryById"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1",
+									"description": "文章ID"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "修改文章",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"content\": \"测试的文章的具体内容吗\",\r\n  \"postId\": 1,\r\n  \"title\": \"测试文章的标题呀\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/post/update",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"post",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "删除文章",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/post/3",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"post",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "评论管理",
+			"item": [
+				{
+					"name": "新增文章评论",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": 3,\r\n    \"content\":\"文章真不错\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/comment/add",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"comment",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "分页查询文章下的评论",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCJleHAiOjE3NjU4MjE1MjAsInVzZXJfaWQiOjV9.h1dLPXPdza3xSiN5wAU-xF9axpm_i0tFSOYLTYaiZWM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": 3,\r\n    \"content\":\"文章真不错\"\r\n}"
+						},
+						"url": {
+							"raw": "http://{{IP}}:{{PORT}}/api/comment/pageQuery?pageNo=1&pageSize=10&postId=3&sortBy=created_at&sortOrder=desc",
+							"protocol": "http",
+							"host": [
+								"{{IP}}"
+							],
+							"port": "{{PORT}}",
+							"path": [
+								"api",
+								"comment",
+								"pageQuery"
+							],
+							"query": [
+								{
+									"key": "pageNo",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "postId",
+									"value": "3"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at"
+								},
+								{
+									"key": "sortOrder",
+									"value": "desc"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

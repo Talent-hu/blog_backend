@@ -1,0 +1,27 @@
+server:
+  name: '博客系统'
+  ip: "0.0.0.0"
+  port: 8090
+  version: "v1.0.0"
+  mode: dev
+
+database:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "123456"
+  dbName: "blog"
+
+
+jwt:
+  secret_key: qwertyuioplkjhgfdsazxcvbnm0987654321
+  expiration_hours: 24  # 过期时间 24小时
+  issuer: blog
+
+
+log:
+  level: debug
+  fileName: ./mall_log.log
+  maxSize: 200
+  maxAge: 7
+  maxBackups: 10
